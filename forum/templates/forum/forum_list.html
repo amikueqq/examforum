@@ -1,0 +1,41 @@
+{% extends 'forum/base.html' %}
+
+{% block title %}Главная — Форумы{% endblock %}
+
+{% block content %}
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Форумы подготовки к экзаменам</h1>
+        <p class="lead text-muted">Задавайте вопросы, делитесь знаниями, готовьтесь вместе</p>
+    </div>
+
+    {% if forums %}
+        <div class="row g-4">
+            {% for forum in forums %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{% url 'topic_list' forum.id %}" class="text-decoration-none text-primary">
+                                    {{ forum.name }}
+                                </a>
+                            </h5>
+                            <p class="card-text text-muted">
+                                {{ forum.description|truncatewords:30 }}
+                            </p>
+                            <div class="d-flex justify-content-between text-muted small mt-3">
+                                <span><i class="bi bi-chat-square-text me-1"></i> {{ forum.topic_set.count }} тем</span>
+                                <span><i class="bi bi-calendar-event me-1"></i> {{ forum.updated_at|date:"d.m.Y" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-folder-x display-1 text-muted"></i>
+            <h4 class="mt-3 text-muted">Пока нет разделов</h4>
+            <p>Добавьте первый форум в админ-панели</p>
+        </div>
+    {% endif %}
+{% endblock %}
